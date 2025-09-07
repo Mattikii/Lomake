@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <title>Rekisteröitymislomake</title>
+</head>
+<body>
+  <h2>Rekisteröitymislomake</h2>
+  <p>Siirry kentästä toiseen tab-näppäimellä.</p>
+
+  <form id="lomake" onsubmit="return tarkista();">
+    Käyttäjä ID: <input type="text" id="kayttaja"><br><br>
+    Salasana: <input type="password" id="salasana"><br><br>
+    Nimi: <input type="text" id="nimi"><br><br>
+    Osoite: <input type="text" id="osoite"><br><br>
+    Maa:
+    <select id="maa">
+      <option value="">(Valitse maa)</option>
+      <option value="Suomi">Suomi</option>
+      <option value="Ruotsi">Ruotsi</option>
+      <option value="Norja">Norja</option>
+    </select><br><br>
+    Postinumero: <input type="text" id="posti"><br><br>
+    Sähköposti: <input type="text" id="email"><br><br>
+    Sukupuoli:
+    <input type="radio" name="sukupuoli" value="Mies"> Mies
+    <input type="radio" name="sukupuoli" value="Nainen"> Nainen<br><br>
+    Kieli:
+    <input type="checkbox" checked> Suomi
+    <input type="checkbox"> Muu kuin suomi<br><br>
+    Lisätietoja:<br>
+    <textarea id="lisatiedot" rows="4" cols="40"></textarea><br><br>
+    <input type="submit" value="Lähetä">
+  </form>
+
+  <p id="virheet" style="color:red;"></p>
+
+  <script>
+    function tarkista() {
+      let virheet = "";
+
+      let kayttaja = document.getElementById("kayttaja").value;
+      if (kayttaja.length < 6) {
+        virheet += "Käyttäjä ID liian lyhyt (väh. 6 merkkiä)<br>";
+      }
+
+      let salasana = document.getElementById("salasana").value;
+      if (salasana.length < 6) {
+        virheet += "Salasana liian lyhyt (väh. 6 merkkiä)<br>";
+      }
+      if (!(salasana.match(/[0-9]/) && salasana.match(/[A-Z]/) && salasana.match(/[!@#\$%\^&\*]/))) {
+        virheet += "Salasanassa oltava numero, iso kirjain ja erikoismerkki<br>";
+      }
+
+      let posti = document.getElementById("posti").value;
+      if (posti.length !== 5 || isNaN(posti)) {
+        virheet += "Postinumerossa pitää olla 5 numeroa<br>";
+      }
+
+      let email = document.getElementById("email").value;
+      if (email.indexOf("@") === -1 || email.indexOf(".") === -1) {
+        virheet += "Sähköpostin muoto on väärä<br>";
+      }
+
+      document.getElementById("virheet").innerHTML = virheet;
+
+      if (virheet !== "") {
+        return false; 
+      }
+      return true;
+    }
+  </script>
+</body>
+</html>
